@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Namya Hotel | Elegance & Comfort</title>
+    <!-- Google Fonts & Font Awesome Icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fefaf5;
+            color: #2c2b28;
+            scroll-behavior: smooth;
+            line-height: 1.5;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f0e5d8;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #b87c4f;
+            border-radius: 10px;
+        }
+
+        /* header / navigation */
+        header {
+            background: #fff8f0;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(2px);
+        }
+        .nav-container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .logo h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #9b5e2c;
+            letter-spacing: 1px;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            color: #b47c48;
+            margin-top: 2px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 500;
+            color: #4a3b2c;
+            transition: 0.3s;
+            font-size: 1rem;
+            padding: 0.5rem 0;
+            position: relative;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #c26e2e;
+        }
+        .nav-links a.active::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background: #c26e2e;
+            border-radius: 4px;
+        }
+
+        /* mobile menu */
+        .menu-toggle {
+            display: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #9b5e2c;
+        }
+
+        /* section styling */
+        section {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 5rem 2rem;
+            border-bottom: 1px solid #f0e2d4;
+        }
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            font-weight: 600;
+            margin-bottom: 2.5rem;
+            position: relative;
+            display: inline-block;
+            color: #3e2c1c;
+        }
+        .section-title:after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 0;
+            width: 70px;
+            height: 3px;
+            background: #d9995c;
+            border-radius: 3px;
+        }
+        .hero {
+            background: linear-gradient(135deg, #fef1e0 0%, #fae9d9 100%);
+            border-radius: 32px;
+            margin-top: 20px;
+            padding: 4rem 2rem;
+            text-align: center;
+            box-shadow: 0 12px 25px rgba(0,0,0,0.03);
+        }
+        .hero h2 {
+            font-size: 3.5rem;
+            font-family: 'Playfair Display', serif;
+            color: #7a4a27;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 1.2rem auto 0;
+            color: #5c4a37;
+        }
+        .btn-reserve {
+            background: #c07a48;
+            border: none;
+            padding: 0.9rem 2rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            border-radius: 40px;
+            margin-top: 2rem;
+            cursor: pointer;
+            transition: 0.2s;
+            box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+        }
+        .btn-reserve:hover {
+            background: #a45f32;
+            transform: scale(1.02);
+        }
+
+        /* about grid */
+        .about-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+        }
+        .about-text {
+            flex: 1.5;
+        }
+        .about-text p {
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            color: #3e3226;
+        }
+        .about-highlight {
+            background: #f5ede4;
+            padding: 1rem 1.5rem;
+            border-left: 5px solid #d68b47;
+            border-radius: 20px;
+            margin-top: 1.2rem;
+        }
+        .about-img {
+            flex: 1;
+            background: #ebdbc9;
+            border-radius: 30px;
+            min-height: 260px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-image: url('https://placehold.co/600x400/f5e6d8/a57c55?text=Namya+Ambience');
+            background-size: cover;
+            background-position: center;
+            box-shadow: 0 12px 22px rgba(0,0,0,0.08);
+        }
+        /* foods section cards */
+        .foods-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .food-card {
+            background: white;
+            border-radius: 28px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            cursor: pointer;
+        }
+        .food-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 30px rgba(0,0,0,0.1);
+        }
+        .food-img {
+            height: 200px;
+            background-size: cover;
+            background-position: center;
+        }
+        .food-info {
+            padding: 1.5rem;
+        }
+        .food-info h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #a66936;
+        }
+        .food-info p {
+            color: #6b5a48;
+        }
+        .price {
+            display: inline-block;
+            margin-top: 0.8rem;
+            font-weight: 700;
+            background: #f2e2d4;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            color: #a75623;
+        }
+
+        /* address & contact combined style */
+        .info-wrapper {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+        }
+        .address-box, .contact-box {
+            flex: 1;
+            background: #ffffffd9;
+            background: #fffaf5;
+            padding: 2rem;
+            border-radius: 32px;
+            box-shadow: 0 8px 18px rgba(0,0,0,0.03);
+            border: 1px solid #f1e2d4;
+        }
+        .address-box i, .contact-box i {
+            font-size: 2rem;
+            color: #c27d46;
+            margin-bottom: 1rem;
+        }
+        .address-box h3, .contact-box h3 {
+            font-size: 1.7rem;
+            margin-bottom: 1rem;
+            font-family: 'Playfair Display', serif;
+        }
+        .address-detail {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin: 1rem 0;
+        }
+        .contact-info {
+            list-style: none;
+            margin: 1rem 0;
+        }
+        .contact-info li {
+            margin: 0.8rem 0;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1rem;
+        }
+        .contact-info li i {
+            font-size: 1.2rem;
+            width: 28px;
+            color: #b46f3a;
+        }
+        .social-icons {
+            margin-top: 1.8rem;
+            display: flex;
+            gap: 1rem;
+        }
+        .social-icons a {
+            background: #f0e0d2;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            color: #8b5a34;
+            transition: 0.2s;
+            text-decoration: none;
+        }
+        .social-icons a:hover {
+            background: #dba675;
+            color: white;
+        }
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #f8efE6;
+            color: #7e6244;
+            font-size: 0.85rem;
+        }
+        /* toast message */
+        .toast-msg {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #2b2a27;
+            color: #ffefdf;
+            padding: 12px 24px;
+            border-radius: 60px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            z-index: 1100;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+        @media (max-width: 800px) {
+            .nav-links {
+                display: none;
+                width: 100%;
+                flex-direction: column;
+                background: #fffaf2;
+                padding: 1rem 0;
+                margin-top: 1rem;
+                border-radius: 28px;
+                gap: 1rem;
+                text-align: center;
+            }
+            .nav-links.show {
+                display: flex;
+            }
+            .menu-toggle {
+                display: block;
+            }
+            .hero h2 {
+                font-size: 2.5rem;
+            }
+            .section-title {
+                font-size: 2rem;
+            }
+            .info-wrapper {
+                flex-direction: column;
+            }
+        }
+        button {
+            background: none;
+            border: none;
+        }
+        .active-nav {
+            font-weight: 700;
+            color: #c26e2e;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <h1>नम्या HOTEL</h1>
+                <p>since 2005 • heritage taste</p>
+            </div>
+            <div class="menu-toggle" id="mobile-menu">
+                <i class="fas fa-bars"></i>
+            </div>
+            <ul class="nav-links" id="nav-links">
+                <li><a href="#home" data-nav="home">Home</a></li>
+                <li><a href="#about" data-nav="about">About</a></li>
+                <li><a href="#foods" data-nav="foods">Foods</a></li>
+                <li><a href="#address" data-nav="address">Address</a></li>
+                <li><a href="#contact" data-nav="contact">Contact</a></li>
+            </ul>
+        </div>
+    </header>
+
+    <main>
+        <!-- HOME Section -->
+        <section id="home">
+            <div class="hero">
+                <h2>Welcome to Namya Hotel</h2>
+                <p>Experience royalty on a plate — where every spice tells a story. Authentic flavors, warm hospitality, and timeless elegance.</p>
+                <button class="btn-reserve" id="exploreFoodBtn">Explore Our Specialties <i class="fas fa-arrow-right"></i></button>
+            </div>
+        </section>
+
+        <!-- ABOUT Section -->
+        <section id="about">
+            <h2 class="section-title">About Namya</h2>
+            <div class="about-grid">
+                <div class="about-text">
+                    <p>Founded in the heart of the city, <strong>Namya Hotel</strong> has been a landmark for culinary excellence and gracious hospitality since 2005. We blend traditional recipes passed down through generations with modern elegance.</p>
+                    <p>Our chefs use farm-fresh ingredients and authentic masalas to create dishes that reflect India's rich heritage. Every meal at Namya is a celebration of taste, aroma, and togetherness.</p>
+                    <div class="about-highlight">
+                        <i class="fas fa-award" style="color:#bd7a45; margin-right:8px;"></i> 
+                        <strong>Hospitality Award Winner</strong> — "Best Regional Cuisine 2024"
+                    </div>
+                </div>
+                <div class="about-img" style="background-image: url('https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=600'); background-size: cover; background-position: center;">
+                    <!-- image decorative -->
+                </div>
+            </div>
+        </section>
+
+        <!-- FOODS Section -->
+        <section id="foods">
+            <h2 class="section-title">Signature Foods</h2>
+            <div class="foods-grid" id="foods-grid">
+                <!-- dynamic cards from js but also static fallback, we inject via js but we will have static backup 
+                but to ensure consistency, JS will populate -->
+            </div>
+        </section>
+
+        <!-- ADDRESS Section -->
+        <section id="address">
+            <h2 class="section-title">Our Address</h2>
+            <div class="info-wrapper">
+                <div class="address-box">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <h3>Namya Hotel</h3>
+                    <div class="address-detail">
+                        <p>📍 Grand Heritage Road, <br> Near City Center Plaza, <br> Jaipur - 302016, Rajasthan, India</p>
+                        <p><i class="fas fa-clock" style="margin-right:8px;"></i> Open daily: 11:00 AM – 11:30 PM</p>
+                        <p><i class="fas fa-parking"></i> Valet & Free Parking Available</p>
+                    </div>
+                </div>
+                <div class="contact-box" id="contact">
+                    <i class="fas fa-headset"></i>
+                    <h3>Get in Touch</h3>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-phone-alt"></i> +91 98765 43210</li>
+                        <li><i class="fas fa-envelope"></i> hello@namyahotel.com</li>
+                        <li><i class="fas fa-globe"></i> www.namyahotel.com</li>
+                    </ul>
+                    <div class="social-icons">
+                        <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                        <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+                    </div>
+                    <p style="margin-top: 20px;"><i class="fas fa-wifi"></i> Free Wi‑Fi • Fine Dining • Private Events</p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2025 Namya Hotel — Where tradition meets taste. Crafted with warmth.</p>
+    </footer>
+    <div id="toastMsg" class="toast-msg">✨ Welcome to Namya ✨</div>
+
+    <script>
+        // Menu items for Food Section (variety)
+        const menuItems = [
+            {
+                name: "Kesar Malai Korma",
+                desc: "Creamy aromatic curry with saffron & nuts, slow-cooked perfection.",
+                price: "₹450",
+                img: "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400"
+            },
+            {
+                name: "Namya Special Biryani",
+                desc: "Layered basmati rice with tender meat, exotic spices & caramelized onions.",
+                price: "₹520",
+                img: "https://images.pexels.com/photos/461198/pexels-photo-461198.jpeg?auto=compress&cs=tinysrgb&w=400"
+            },
+            {
+                name: "Tandoori Platter",
+                desc: "Smoky paneer, chicken tikka, seekh kebabs with mint chutney.",
+                price: "₹680",
+                img: "https://images.pexels.com/photos/2338407/pexels-photo-2338407.jpeg?auto=compress&cs=tinysrgb&w=400"
+            },
+            {
+                name: "Dal Makhani & Butter Naan",
+                desc: "Black lentil slow-cooked overnight, creamy & rich.",
+                price: "₹320",
+                img: "https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400"
+            },
+            {
+                name: "Gulab Jamun with Rabri",
+                desc: "Soft golden dumplings in sugar syrup, served with thickened milk.",
+                price: "₹210",
+                img: "https://images.pexels.com/photos/2067431/pexels-photo-2067431.jpeg?auto=compress&cs=tinysrgb&w=400"
+            },
+            {
+                name: "Mango Lassi (Seasonal)",
+                desc: "Traditional yogurt drink with wild mango pulp & cardamom.",
+                price: "₹150",
+                img: "https://images.pexels.com/photos/1409570/pexels-photo-1409570.jpeg?auto=compress&cs=tinysrgb&w=400"
+            }
+        ];
+
+        // load foods dynamically
+        function loadFoods() {
+            const foodsGrid = document.getElementById('foods-grid');
+            if (!foodsGrid) return;
+            foodsGrid.innerHTML = '';
+            menuItems.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'food-card';
+                card.innerHTML = `
+                    <div class="food-img" style="background-image: url('${item.img}'); background-size: cover; background-position: center;"></div>
+                    <div class="food-info">
+                        <h3>${item.name}</h3>
+                        <p>${item.desc}</p>
+                        <span class="price">${item.price}</span>
+                    </div>
+                `;
+                // add click interaction for demo
+                card.addEventListener('click', () => {
+                    showToast(`🍽️ Added ${item.name} to your cravings!`);
+                });
+                foodsGrid.appendChild(card);
+            });
+        }
+
+        // toast function
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toastMsg');
+            if (toastTimeout) clearTimeout(toastTimeout);
+            toast.textContent = message;
+            toast.style.opacity = '1';
+            toastTimeout = setTimeout(() => {
+                toast.style.opacity = '0';
+            }, 2000);
+        }
+
+        // highlight active nav based on scroll + intersection observer
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        function updateActiveSection() {
+            let current = '';
+            const scrollPos = window.scrollY + 150;
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.offsetHeight;
+                if (scrollPos >= sectionTop && scrollPos < sectionTop + sectionHeight) {
+                    current = section.getAttribute('id');
+                }
+            });
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                const href = link.getAttribute('href').substring(1);
+                if (href === current) {
+                    link.classList.add('active');
+                }
+            });
+        }
+
+        // mobile menu toggle
+        const menuToggle = document.getElementById('mobile-menu');
+        const navList = document.getElementById('nav-links');
+        if (menuToggle) {
+            menuToggle.addEventListener('click', () => {
+                navList.classList.toggle('show');
+            });
+        }
+        // close mobile menu on clicking any nav link (smooth)
+        navLinks.forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (navList.classList.contains('show')) {
+                    navList.classList.remove('show');
+                }
+                const targetId = link.getAttribute('href').substring(1);
+                const targetSection = document.getElementById(targetId);
+                if (targetSection) {
+                    e.preventDefault();
+                    targetSection.scrollIntoView({ behavior: 'smooth' });
+                    // manually update active after scroll
+                    setTimeout(() => updateActiveSection(), 300);
+                } else {
+                    // fallback: just default hash
+                }
+            });
+        });
+
+        // additional smooth scroll for all internal anchor links (including explore btn)
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const targetElement = document.querySelector(this.getAttribute('href'));
+                if (targetElement) {
+                    e.preventDefault();
+                    targetElement.scrollIntoView({ behavior: 'smooth' });
+                    if (navList.classList.contains('show')) navList.classList.remove('show');
+                }
+            });
+        });
+
+        // explore foods button: scroll to foods section
+        const exploreBtn = document.getElementById('exploreFoodBtn');
+        if (exploreBtn) {
+            exploreBtn.addEventListener('click', () => {
+                const foodsSection = document.getElementById('foods');
+                if (foodsSection) {
+                    foodsSection.scrollIntoView({ behavior: 'smooth' });
+                    showToast('✨ Discover our chef specials ✨');
+                }
+            });
+        }
+
+        // initial load foods
+        loadFoods();
+
+        // Welcome toast after page load
+        window.addEventListener('load', () => {
+            setTimeout(() => {
+                showToast('🌟 Welcome to Namya Hotel! Taste the legacy 🌟');
+            }, 600);
+            updateActiveSection();
+        });
+
+        // scroll event for active nav + implement throttle
+        let ticking = false;
+        window.addEventListener('scroll', () => {
+            if (!ticking) {
+                requestAnimationFrame(() => {
+                    updateActiveSection();
+                    ticking = false;
+                });
+                ticking = true;
+            }
+        });
+
+        // set active class on initial if needed
+        updateActiveSection();
+
+        // optional: fix placeholder images if broken, keep fallback style
+        const foodImgs = document.querySelectorAll('.food-img');
+        if(foodImgs.length === 0) {
+            // if any future dynamic issue, reload 
+        }
+        // address/contact interactive - social demo toast
+        const socialIcons = document.querySelectorAll('.social-icons a');
+        socialIcons.forEach(icon => {
+            icon.addEventListener('click', (e) => {
+                e.preventDefault();
+                showToast('📱 Follow Namya Hotel for exclusive offers!');
+            });
+        });
+        // Add hover effect on contact details copy demo
+        const contactPhone = document.querySelector('.contact-info li:first-child');
+        if (contactPhone) {
+            contactPhone.style.cursor = 'pointer';
+            contactPhone.addEventListener('click', () => {
+                navigator.clipboard.writeText('+91 98765 43210').then(() => {
+                    showToast('📞 Phone number copied!');
+                }).catch(() => showToast('Tap to call us'));
+            });
+        }
+        // ambiance note for address: google map simulation 
+        const addressBox = document.querySelector('.address-box');
+        if(addressBox) {
+            addressBox.style.cursor = 'pointer';
+            addressBox.addEventListener('click', () => {
+                showToast('📍 Namya Hotel, Jaipur — plan your visit!');
+            });
+        }
+    </script>
+</body>
+</html>
